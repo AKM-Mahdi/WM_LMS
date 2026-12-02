@@ -1,0 +1,14 @@
+{
+  "name": "wemisc-lms",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "description": "Source for the Wemisc LMS admin screens. Built files live in /build.",
+  "scripts": {
+    "build": "wp-scripts build src/admin/builder.js src/admin/students.js src/admin/settings.js src/admin/lesson-panel.js src/admin/lessons.js --output-path=build",
+    "start": "wp-scripts start src/admin/builder.js src/admin/students.js src/admin/settings.js src/admin/lesson-panel.js src/admin/lessons.js --output-path=build"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^37.1.0"
+  }
+}

@@ -1,0 +1,594 @@
+/* Wemisc LMS admin design. Loaded only on Wemisc LMS screens.
+   Tokens follow the Wemisc admin design: orange accent, black primary buttons.
+   --wl-accent is for fills, lines and checkboxes; --wl-accent-text is the darker
+   orange used for text so it passes 4.5:1 contrast on white. */
+
+.wemisc-admin {
+	--wl-accent: #F26A2E;
+	--wl-accent-dark: #BD5324;
+	--wl-accent-text: #BD5324;
+	--wl-accent-soft: #F26A2E14;
+	--wl-primary: #18181B;
+	--wl-primary-hover: #3F3F46;
+	--wl-text: #101828;
+	--wl-text-2: #344054;
+	--wl-muted: #5D6676;
+	--wl-icon: #475467;
+	--wl-line: #E4E7EC;
+	--wl-line-2: #EEF0F3;
+	--wl-input: #D0D5DD;
+	--wl-head: #FAFBFC;
+	--wl-soft: #F2F4F7;
+	--wl-bg: #F6F7F9;
+	--wl-font: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+.wemisc-list #wpcontent, .wemisc-list #wpbody-content,
+.wemisc-app #wpcontent, .wemisc-app #wpbody-content { background: var(--wl-bg); }
+.wemisc-list #wpbody-content, .wemisc-wrap { font-family: var(--wl-font); color: var(--wl-text); }
+
+/* Menu separators: before Lessons and before Upgrade. */
+.wemisc-admin #adminmenu .wp-submenu a[href="edit.php?post_type=wemisc_lesson"],
+.wemisc-admin #adminmenu .wp-submenu a[href^="https://wemisc.com"] { margin-top: 6px; box-shadow: 0 -6px 0 -5px #4A5258; padding-top: 8px; }
+
+/* ---------- Primitives ---------- */
+.wl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 44px; padding: 0 16px; border: 1px solid var(--wl-input); background: #fff; color: var(--wl-text-2); border-radius: 8px; font: 500 14px/1 var(--wl-font); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.wl-btn:hover { background: var(--wl-head); color: var(--wl-text); }
+.wl-btn:focus-visible, .wl-icon-btn:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 2px; box-shadow: none; }
+.wl-btn:disabled { opacity: .55; cursor: default; }
+.wl-btn-primary { background: var(--wl-primary); border-color: var(--wl-primary); color: #fff; font-weight: 600; padding: 0 18px; }
+.wl-btn-primary:hover { background: var(--wl-primary-hover); border-color: var(--wl-primary-hover); color: #fff; }
+.wl-btn-outline { border-color: var(--wl-accent); color: var(--wl-accent-text); font-weight: 600; }
+.wl-btn-outline:hover { background: var(--wl-accent-soft); color: var(--wl-accent-text); }
+.wl-btn-dashed { border-style: dashed; font-size: 13px; padding: 0 14px; }
+.wl-btn-sm { height: 36px; padding: 0 12px; font-size: 13px; }
+.wl-btn-danger { color: #B42318; }
+.wl-icon-btn { width: 44px; height: 44px; flex: none; border: 0; background: transparent; color: var(--wl-icon); border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.wl-icon-btn:hover { background: var(--wl-soft); color: var(--wl-text); }
+.wl-icon-btn.is-danger:hover { color: #B42318; background: #FEF3F2; }
+.wl-icon-btn:disabled { opacity: .35; cursor: default; background: none; }
+
+.wl-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wl-label { font-size: 13px; font-weight: 500; color: var(--wl-text-2); }
+.wl-help { font-size: 12px; color: var(--wl-muted); margin: 0; }
+.wl-input, .wl-select, .wl-textarea,
+.wemisc-wrap input[type=text].wl-input, .wemisc-wrap input[type=url].wl-input, .wemisc-wrap input[type=email].wl-input, .wemisc-wrap input[type=number].wl-input, .wemisc-wrap input[type=search].wl-input {
+	box-sizing: border-box; width: 100%; min-width: 0; height: 44px; border: 1px solid var(--wl-input); border-radius: 8px; padding: 0 12px; font: 14px var(--wl-font); color: var(--wl-text); background: #fff; box-shadow: none; margin: 0;
+}
+.wemisc-wrap select.wl-select { padding: 0 32px 0 10px; max-width: none; line-height: 42px; }
+.wl-textarea, .wemisc-wrap textarea.wl-textarea { height: auto; padding: 10px 12px; resize: vertical; line-height: 1.5; }
+.wl-input:focus, .wl-textarea:focus { border-color: #71717A; box-shadow: none; outline: 0; }
+.wl-select:focus { border-color: #DCDCDE; box-shadow: none; outline: 0; }
+.wl-select:focus-visible { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+.wl-search { position: relative; display: flex; align-items: center; flex: 0 1 260px; width: 260px; max-width: 100%; }
+.wl-search svg { position: absolute; left: 12px; color: var(--wl-icon); pointer-events: none; }
+.wl-search .wl-input { padding-left: 36px; }
+.wl-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: var(--wl-text-2); cursor: pointer; }
+.wl-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--wl-accent); }
+.wl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wl-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.wl-row > * { flex: 1 1 0; }
+.wl-muted { color: var(--wl-muted); }
+.wl-spacer { flex: 1; }
+
+.wl-card { background: #fff; border: 1px solid var(--wl-line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; }
+.wl-card h2, .wl-card h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--wl-text); }
+.wl-card-p20 { padding: 20px; }
+.wl-kv { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.wl-kv span { color: var(--wl-muted); }
+.wl-kv strong { font-weight: 500; }
+
+.wl-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; line-height: 1.5; }
+.wl-pill svg { width: 12px; height: 12px; }
+.wl-pill-green { color: #067647; background: #ECFDF3; }
+.wl-pill-amber { color: #93370D; background: #FEF0C7; }
+.wl-pill-blue { color: #175CD3; background: #EFF8FF; }
+.wl-pill-gray { color: #344054; background: #F2F4F7; }
+.wl-pill-red { color: #B42318; background: #FEF3F2; }
+.wemisc-pro-badge { display: inline-block; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 99px; background: #101828; color: #fff; font-weight: 600; vertical-align: middle; letter-spacing: .02em; }
+
+.wl-progress { display: flex; align-items: center; gap: 10px; min-width: 140px; }
+.wl-progress > div { flex: 1; height: 6px; background: #EAECF0; border-radius: 999px; overflow: hidden; }
+.wl-progress i { display: block; height: 100%; background: var(--wl-accent); border-radius: 999px; }
+.wl-progress.is-good i { background: #067647; }
+.wl-progress.is-warn i { background: #DC6803; }
+.wl-progress span { font-size: 12px; font-weight: 600; color: var(--wl-text-2); min-width: 34px; }
+
+.wl-seg { display: flex; background: var(--wl-soft); border-radius: 10px; padding: 4px; gap: 4px; }
+.wl-seg button { flex: 1; height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--wl-icon); font: 500 13px var(--wl-font); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.wl-seg button[aria-checked="true"] { background: #fff; color: var(--wl-text); font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, .12); }
+
+.wl-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--wl-line); overflow-x: auto; overflow-y: hidden; margin: 0; }
+.wl-tabs button { padding: 12px 14px; font: 500 14px var(--wl-font); color: #475467; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; cursor: pointer; }
+.wl-tabs button[aria-selected="true"] { color: var(--wl-accent-text); font-weight: 600; border-bottom-color: var(--wl-accent); }
+
+.wl-filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.wl-filters button { padding: 8px 12px; border-radius: 8px; font: 500 14px var(--wl-font); color: var(--wl-text-2); background: transparent; border: 0; cursor: pointer; }
+.wl-filters button[aria-pressed="true"] { color: var(--wl-accent-text); background: var(--wl-accent-soft); font-weight: 600; }
+.wl-filters small, .subsubsub .count { margin-left: 6px; font-size: 12px; color: var(--wl-muted); font-weight: 500; }
+
+/* ---------- Page layout ---------- */
+.wemisc-wrap { max-width: none; margin-left: 0; margin-right: 20px; }
+.wemisc-wrap .wl-page { display: flex; flex-direction: column; gap: 20px; padding: 14px 0 48px; }
+.wl-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.wemisc-list .wl-page-head { margin: 24px 20px 12px 2px; }
+.wl-page-head-text { flex: 1 1 320px; min-width: 0; }
+.wl-crumb { font-size: 13px; color: var(--wl-muted); }
+.wl-crumb a { color: var(--wl-muted); text-decoration: none; }
+.wl-crumb a:hover { color: var(--wl-accent-text); }
+.wl-page-head h1 { margin: 6px 0 0; padding: 0; font: 700 26px/1.25 var(--wl-font); color: var(--wl-text); }
+.wl-page-head p { margin: 4px 0 0; font-size: 14px; color: var(--wl-muted); }
+.wl-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.wl-toolbar-end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.wl-layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.wl-layout > .wl-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.wl-layout > .wl-aside { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- Tables (React and native list tables) ---------- */
+.wl-table-wrap { background: #fff; border: 1px solid var(--wl-line); border-radius: 12px; overflow: hidden; }
+.wl-table-wrap > div { overflow-x: auto; }
+.wl-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.wl-table th { text-align: left; padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--wl-muted); text-transform: uppercase; letter-spacing: .04em; background: var(--wl-head); border-bottom: 1px solid var(--wl-line); white-space: nowrap; }
+.wl-table td { padding: 12px 16px; font-size: 14px; color: var(--wl-text); border-bottom: 1px solid var(--wl-line-2); vertical-align: middle; }
+.wl-table tbody tr:last-child td { border-bottom: 0; }
+.wl-table tr.is-click { cursor: pointer; }
+.wl-table tr.is-click:hover td { background: var(--wl-head); }
+.wl-title-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wl-title-cell strong { font-weight: 600; display: block; }
+.wl-sub { display: block; font-size: 12px; color: var(--wl-muted); font-weight: 400; margin-top: 2px; }
+.wl-thumb { width: 48px; height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+.wl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wl-tone-indigo { background: #FFF4ED; color: #C2410C; } /* Kept name for the React screens; now the orange accent tone. */
+.wl-tone-teal { background: #F0FDF9; color: #0E9384; }
+.wl-tone-amber { background: #FFFAEB; color: #B54708; }
+.wl-avatar { width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+
+/* Native list screens (Courses, Lessons, Quizzes, Categories, Levels). */
+.wemisc-list .wrap { margin-top: 0; }
+.wemisc-list .wrap > h1.wp-heading-inline, .wemisc-list .wrap > .page-title-action, .wemisc-list .wrap > hr.wp-header-end { display: none; }
+.wemisc-list .subsubsub { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; font-size: 0; float: left; }
+.wemisc-list .subsubsub li { font-size: 0; margin: 0; }
+.wemisc-list .subsubsub a { display: inline-block; padding: 8px 12px; border-radius: 8px; font: 500 14px var(--wl-font); color: var(--wl-text-2); text-decoration: none; }
+.wemisc-list .subsubsub a.current { color: var(--wl-accent-text); background: var(--wl-accent-soft); font-weight: 600; }
+.wemisc-list .subsubsub a.current .count { color: var(--wl-muted); }
+.wemisc-list p.search-box { display: flex; gap: 8px; margin: 0 0 12px; float: right; }
+.wemisc-list p.search-box input[type=search], .wemisc-list .tablenav select, .wemisc-list .tablenav .button, .wemisc-list p.search-box .button {
+	height: 44px; min-height: 44px; border: 1px solid var(--wl-input); border-radius: 8px; font: 14px var(--wl-font); color: var(--wl-text); background-color: #fff; box-shadow: none; vertical-align: middle;
+}
+.wemisc-list p.search-box input[type=search] { width: 260px; padding: 0 12px; }
+.wemisc-list .tablenav select { padding: 0 32px 0 10px; max-width: 220px; }
+.wemisc-list .tablenav .button, .wemisc-list p.search-box .button { padding: 0 16px; color: var(--wl-text-2); font-weight: 500; }
+.wemisc-list .tablenav { height: auto; margin: 6px 0 12px; padding: 0; clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wemisc-list .tablenav .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; float: none; overflow: visible; }
+.wemisc-list .tablenav .actions select { float: none; margin: 0; }
+.wemisc-list .tablenav .tablenav-pages { margin: 0 0 0 auto; float: none; }
+.wemisc-list .tablenav.bottom { margin-top: 12px; }
+.wemisc-list .tablenav br.clear { display: none; }
+.wemisc-list .tablenav-pages .button { min-height: 36px; height: 36px; min-width: 36px; }
+
+.wemisc-list .wp-list-table { border: 1px solid var(--wl-line); border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; background: #fff; box-shadow: none; font-family: var(--wl-font); }
+.wemisc-list .wp-list-table thead th, .wemisc-list .wp-list-table thead td { padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--wl-muted); text-transform: uppercase; letter-spacing: .04em; background: var(--wl-head); border-bottom: 1px solid var(--wl-line); line-height: 1.4; }
+.wemisc-list .wp-list-table thead th a { color: var(--wl-muted); padding: 0; display: inline-flex; align-items: center; }
+.wemisc-list .wp-list-table thead th.sorted a, .wemisc-list .wp-list-table thead th a:hover { color: var(--wl-text); }
+.wemisc-list .wp-list-table tfoot { display: none; }
+.wemisc-list .wp-list-table td, .wemisc-list .wp-list-table tbody th { padding: 12px 16px; font-size: 14px; color: var(--wl-text); border-bottom: 1px solid var(--wl-line-2); vertical-align: middle; line-height: 1.45; }
+.wemisc-list .wp-list-table tbody tr:last-child > * { border-bottom: 0; }
+.wemisc-list .wp-list-table.striped > tbody > :nth-child(odd) { background: #fff; }
+.wemisc-list .wp-list-table tbody tr:hover > * { background: var(--wl-head); }
+.wemisc-list .wp-list-table .check-column { width: 2.2em; padding: 12px 0 12px 16px; vertical-align: middle; }
+.wemisc-list .wp-list-table tbody th.check-column input { margin: 0; }
+.wemisc-list .wp-list-table .row-title { color: var(--wl-text); font-weight: 600; font-size: 14px; }
+.wemisc-list .wp-list-table .row-title:hover { color: var(--wl-accent-text); }
+.wemisc-list .wp-list-table .row-actions { padding-top: 4px; font-size: 12px; }
+.wemisc-list .wp-list-table a { color: var(--wl-accent-text); }
+.wemisc-list .wp-list-table :is(td.column-slug, td.column-posts, td.column-description) { font-family: var(--wl-font); font-size: 14px; font-weight: 500; color: #0A0A0A; }
+.wemisc-list .wp-list-table td.column-posts a { font: inherit; color: #0A0A0A; text-decoration: none; }
+.wemisc-list .wp-list-table td.column-posts a:hover { color: var(--wl-accent-text); text-decoration: underline; }
+.wemisc-list .wp-list-table td.column-description { color: var(--wl-muted); }
+.wemisc-list .wp-list-table .column-wemisc_course, .wemisc-list .wp-list-table .column-wemisc_lesson, .wemisc-list .wp-list-table .column-wemisc_quiz { width: 34%; }
+.wemisc-list .wp-list-table .column-wemisc_avg { width: 18%; }
+.wemisc-list .wp-list-table .wl-title-cell .row-title { display: inline; }
+.wemisc-list .wp-list-table .wl-title-cell + .row-actions { padding-left: 60px; }
+.wemisc-list .no-items td { color: var(--wl-muted); padding: 32px 16px; text-align: center; }
+
+/* Taxonomy screens: table on the left, form card on the right. */
+.wemisc-list #col-container { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin-top: 22px; } /* Same gap under the header as the tabs row on Courses. */
+.wemisc-list #col-left { float: none; width: auto; flex: 0 0 30%; min-width: 300px; order: 2; }
+/* Row links always show under the name. WordPress puts a <br> before them; dropping it
+   keeps the name and links one tight block that centres with the other cells. */
+.wemisc-list .wp-list-table .column-name > br { display: none; }
+.wemisc-list .wp-list-table tbody .column-name .row-actions { position: static; left: auto; padding: 4px 0 0; line-height: 16px; }
+@media (max-width: 782px) {
+	.wemisc-list #col-left { flex-basis: 100%; min-width: 0; }
+}
+.wemisc-list #col-right { float: none; width: auto; flex: 999 1 480px; min-width: 0; }
+.wemisc-list #col-left .col-wrap, .wemisc-list #col-right .col-wrap { padding: 0; }
+.wemisc-list #col-left .form-wrap { background: #fff; border: 1px solid var(--wl-line); border-radius: 12px; padding: 20px; font-family: var(--wl-font); }
+.wemisc-list #col-left .form-wrap h2 { margin: 0 0 14px; font-size: 16px; font-weight: 600; }
+.wemisc-list .form-wrap .form-field { margin: 0 0 14px; padding: 0; }
+.wemisc-list .form-wrap label { font-size: 13px; font-weight: 500; color: var(--wl-text-2); padding: 0 0 6px; }
+.wemisc-list .form-wrap input[type=text], .wemisc-list .form-wrap select, .wemisc-list .form-wrap textarea { width: 100%; max-width: none; height: 44px; border: 1px solid var(--wl-input); border-radius: 8px; padding: 0 12px; font: 14px var(--wl-font); box-shadow: none; }
+.wemisc-list .form-wrap textarea { height: auto; padding: 10px 12px; }
+.wemisc-list .form-wrap p, .wemisc-list .form-wrap .form-field p { font-size: 12px; color: var(--wl-muted); margin: 4px 0 0; font-style: normal; }
+.wemisc-list .form-wrap .submit { margin: 4px 0 0; padding: 0; }
+.wemisc-list #submit, .wemisc-list .wrap .button-primary { height: 44px; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--wl-primary); border-color: var(--wl-primary); font: 600 14px var(--wl-font); box-shadow: none; }
+.wemisc-list #submit:hover, .wemisc-list .wrap .button-primary:hover { background: var(--wl-primary-hover); border-color: var(--wl-primary-hover); }
+/* Edit category / level screen: one card with stacked fields, styled like the add form. */
+.term-php.wemisc-list .wrap { max-width: 720px; margin: 22px 20px 0 2px; padding: 24px; background: #fff; border: 1px solid var(--wl-line); border-radius: 12px; box-sizing: border-box; font-family: var(--wl-font); }
+.term-php.wemisc-list .wrap > h1 { margin: 0 0 18px; padding: 0; font-size: 18px; font-weight: 600; line-height: 1.3; color: #0A0A0A; }
+.term-php.wemisc-list .wrap .notice { margin: 0 0 16px; }
+.term-php.wemisc-list .form-table { margin: 0; }
+.term-php.wemisc-list .form-table :is(tbody, tr, th, td) { display: block; width: auto; padding: 0; }
+.term-php.wemisc-list .form-table tr { margin: 0 0 18px; }
+.term-php.wemisc-list .form-table th { padding: 0 0 6px; font-size: 13px; font-weight: 500; color: var(--wl-text-2); }
+.term-php.wemisc-list .form-table th label { font-weight: 500; }
+.term-php.wemisc-list .form-table :is(input[type=text], select, textarea) { width: 100%; max-width: none; height: 44px; border: 1px solid var(--wl-input); border-radius: 8px; padding: 0 12px; font: 14px var(--wl-font); color: var(--wl-text); box-shadow: none; }
+.term-php.wemisc-list .form-table .form-field select { padding-right: 36px; }
+.term-php.wemisc-list .form-table .form-field textarea { height: auto; min-height: 110px; padding: 10px 12px; line-height: 1.5; }
+.term-php.wemisc-list .form-table :is(input[type=text], select, textarea):focus { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+.term-php.wemisc-list .form-table p.description { margin: 6px 0 0; font-size: 12px; font-style: normal; color: var(--wl-muted); }
+.term-php.wemisc-list .edit-tag-actions { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; padding: 0; }
+.term-php.wemisc-list .edit-tag-actions .submit { margin: 0; padding: 0; }
+.term-php.wemisc-list #delete-link { margin: 0; }
+.term-php.wemisc-list #delete-link a.delete { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 1px solid #FECACA; border-radius: 8px; background: #fff; color: #B42318; font: 600 14px var(--wl-font); text-decoration: none; box-sizing: border-box; }
+.term-php.wemisc-list #delete-link a.delete:hover { background: #FEF3F2; border-color: #FCA5A5; color: #912018; }
+.term-php.wemisc-list #delete-link a.delete:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 2px; box-shadow: none; }
+@media (max-width: 782px) {
+	.term-php.wemisc-list .wrap { margin-right: 10px; padding: 18px; }
+}
+
+.wl-term-image { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.wl-term-image img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--wl-line); }
+.wl-term-image .wl-term-image-pick { height: 88px; flex: 1 1 100%; border: 1.5px dashed var(--wl-input); background: var(--wl-head); border-radius: 10px; }
+.wl-term-image img:not([hidden]) + .wl-term-image-pick { height: 44px; flex: 0 1 auto; border-style: solid; }
+
+/* ---------- Course builder ---------- */
+.wl-title-input { flex: 1; min-width: 0; font: 700 26px/1.25 var(--wl-font); color: var(--wl-text); border: 1px solid transparent; background: transparent; padding: 6px 8px; margin-left: -8px; border-radius: 8px; box-shadow: none; }
+.wl-title-input:hover { border-color: var(--wl-line); }
+.wl-title-input:focus { border-color: #71717A; background: #fff; box-shadow: none; outline: 0; }
+.wl-saved { font-size: 12px; color: var(--wl-muted); white-space: nowrap; }
+.wl-section { background: #fff; border: 1px solid var(--wl-line); border-radius: 12px; overflow: hidden; }
+.wl-section.is-over, .wl-lesson.is-over { outline: 2px dashed var(--wl-accent); outline-offset: -2px; }
+.wl-section-head { display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 12px; background: var(--wl-head); }
+.wl-section-head .wl-section-text { flex: 1; min-width: 0; }
+.wl-eyebrow { font-size: 12px; font-weight: 600; color: var(--wl-muted); text-transform: uppercase; letter-spacing: .04em; }
+.wl-section-title { font-size: 15px; font-weight: 600; }
+.wl-section-head .wl-input { height: 36px; font-weight: 600; }
+.wl-handle { color: #98A2B3; cursor: grab; display: inline-flex; flex: none; }
+.wl-handle:active { cursor: grabbing; }
+.wl-chevron svg { transition: transform .15s; }
+.wl-chevron[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.wl-lesson { display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 16px; border-top: 1px solid var(--wl-line-2); background: #fff; }
+.wl-icon-box { width: 34px; height: 34px; border-radius: 8px; background: var(--wl-soft); color: var(--wl-icon); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.wl-lesson-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wl-lesson-text strong { font-size: 14px; font-weight: 500; }
+.wl-lesson-text span { font-size: 12px; color: var(--wl-muted); }
+.wl-section-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--wl-line-2); }
+.wl-empty { padding: 16px; color: var(--wl-muted); font-size: 14px; border-top: 1px solid var(--wl-line-2); }
+.wl-image-drop { aspect-ratio: 16 / 9; border: 1.5px dashed var(--wl-input); border-radius: 10px; background: var(--wl-head); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--wl-muted); font-size: 13px; overflow: hidden; }
+.wl-image-drop img { width: 100%; height: 100%; object-fit: cover; }
+.wl-image-drop.has-image { border-style: solid; }
+.wl-cats { max-height: 168px; overflow: auto; border: 1px solid var(--wl-input); border-radius: 8px; padding: 4px 12px; }
+.wl-cats .wl-check { min-height: 36px; }
+.wl-note { margin: 0; font-size: 13px; color: var(--wl-muted); background: #F9FAFB; border-radius: 8px; padding: 10px 12px; }
+.wl-note-warn { color: #93370D; background: #FFFAEB; }
+.wl-error { margin: 0; padding: 12px 16px; border-radius: 10px; background: #FEF3F2; color: #B42318; font-size: 14px; display: flex; gap: 12px; align-items: center; }
+.wl-success { margin: 0; padding: 12px 16px; border-radius: 10px; background: #ECFDF3; color: #067647; font-size: 14px; display: flex; gap: 12px; align-items: center; }
+.wl-error button, .wl-success button { margin-left: auto; background: none; border: 0; color: inherit; cursor: pointer; font-size: 18px; }
+
+/* Modal (native <dialog>, no library). */
+.wl-modal { width: 100%; max-width: 480px; padding: 0; border: 0; border-radius: 16px; box-shadow: 0 24px 48px rgba(16, 24, 40, .25); font-family: var(--wl-font); color: var(--wl-text); }
+.wl-modal::backdrop { background: rgba(16, 24, 40, .55); }
+.wl-modal-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 16px 4px 24px; }
+.wl-modal-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.wl-modal-head p { margin: 4px 0 0; font-size: 13px; color: var(--wl-muted); }
+.wl-modal-body { padding: 12px 24px 8px; display: flex; flex-direction: column; gap: 16px; }
+.wl-modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px 20px; border-top: 1px solid var(--wl-line-2); margin-top: 8px; }
+
+/* ---------- Stats and reports ---------- */
+.wl-stats { display: flex; flex-wrap: wrap; gap: 16px; }
+.wl-stat { flex: 1 1 200px; background: #fff; border: 1px solid var(--wl-line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.wl-stat-top { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--wl-text-2); }
+.wl-stat-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.wl-stat strong { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.wl-stat small { font-size: 13px; color: var(--wl-muted); }
+.wl-tone-green { background: #ECFDF3; color: #067647; }
+
+/* ---------- Settings ---------- */
+.wl-set { background: #fff; border: 1px solid var(--wl-line); border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 24px; }
+.wl-set-intro { flex: 1 1 220px; max-width: 300px; }
+.wl-set-intro h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.wl-set-intro p { margin: 4px 0 0; font-size: 13px; color: var(--wl-muted); }
+.wl-set-body { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.wl-set-body .wl-row > .wl-field { flex: 1 1 240px; }
+.wl-toggle { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-top: 1px solid var(--wl-line-2); }
+.wl-toggle:first-child { border-top: 0; padding-top: 0; }
+.wl-toggle > div { flex: 1; min-width: 0; }
+.wl-toggle label { font-size: 14px; font-weight: 500; color: var(--wl-text); }
+.wl-toggle p { font-size: 13px; color: var(--wl-muted); margin: 2px 0 0; }
+.wl-toggle input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--wl-accent); cursor: pointer; }
+
+/* Student detail */
+.wl-person { display: flex; align-items: center; gap: 14px; }
+.wl-person img { border-radius: 50%; }
+
+@media (max-width: 782px) {
+	.wemisc-list p.search-box { float: none; width: 100%; }
+	.wemisc-list p.search-box input[type=search] { flex: 1; width: auto; }
+	.wl-title-input { font-size: 20px; }
+}
+
+/* ---------- Fixes after visual check ---------- */
+body.wemisc-list, body.wemisc-app { background: var(--wl-bg); }
+.wemisc-wrap input[type=text].wl-title-input { flex: 1; min-width: 0; height: auto; font: 700 26px/1.25 var(--wl-font); color: var(--wl-text); border: 1px solid transparent; background: transparent; padding: 6px 8px; margin: 0 0 0 -8px; border-radius: 8px; box-shadow: none; }
+.wemisc-wrap input[type=text].wl-title-input:hover { border-color: var(--wl-line); }
+.wemisc-wrap input[type=text].wl-title-input:focus { border-color: #71717A; background: #fff; box-shadow: none; }
+.wemisc-wrap .wl-search input[type=search].wl-input { padding-left: 36px; }
+.wemisc-list .wp-list-table { table-layout: auto; }
+.wemisc-list .wp-list-table th, .wemisc-list .wp-list-table td { white-space: nowrap; }
+.wemisc-list .wp-list-table .column-wemisc_course, .wemisc-list .wp-list-table .column-wemisc_lesson, .wemisc-list .wp-list-table .column-wemisc_quiz,
+.wemisc-list .wp-list-table .column-name, .wemisc-list .wp-list-table .column-description { white-space: normal; }
+.wemisc-list p.search-box input[type=search] { padding-left: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.4-4.4'/%3E%3C/svg%3E") no-repeat 12px center; }
+.wemisc-list .term-parent-wrap p, .wemisc-list .term-description-wrap p { display: none; }
+/* List screens use the full width of the page. */
+.wemisc-list .wrap, .wemisc-list .wl-page-head { max-width: none; }
+
+/* Settings: Pro features tab */
+.wl-pro-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.wl-pro-card { flex: 1 1 300px; gap: 14px; }
+.wl-pro-card .wl-stat-top h2 { flex: 1; }
+.wl-pro-card > a { align-self: flex-start; }
+.wl-pro-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.wl-pro-list li { position: relative; padding-left: 26px; font-size: 14px; color: var(--wl-text-2); }
+.wl-pro-list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #ECFDF3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23067647' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center; }
+
+/* ---------- List screens (Courses, Lessons, Categories, Levels) ----------
+   Values from the "Courses (WordPress admin)" mockup: white page, tabs row with
+   the category filter on the right, borderless table, 18px rows, thumbnail
+   tiles, icon actions. Bulk actions show only once a row is ticked. */
+body.wemisc-list, .wemisc-list #wpcontent, .wemisc-list #wpbody-content { background: #fff; }
+.wemisc-list #wpbody-content { color: #0A0A0A; font-weight: 500; }
+
+/* Header */
+.wemisc-list .wl-page-head { clear: both; margin: 0 20px 0 2px; padding-top: 24px; align-items: flex-end; gap: 16px; } /* Padding, not margin: a top margin collapses under the floated Screen Options tab. */
+.wemisc-list .wl-page-head h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #0A0A0A; }
+.wemisc-list .wl-page-head p { margin: 6px 0 0; font-size: 14px; color: #27272A; }
+.wemisc-list .wl-page-head .wl-btn-primary { height: 40px; padding: 0 18px; border: 0; background: #0A0A0A; border-radius: 8px; font-size: 14px; font-weight: 650; gap: 8px; }
+.wemisc-list .wl-page-head .wl-btn-primary:hover { background: #3F3F46; }
+
+/* Tabs row (built by Screens::list_bar_script; plain WordPress layout without JS). */
+.wl-listbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid #ECECEC; margin: 22px 0 0; }
+.wemisc-list .subsubsub { gap: 24px; }
+.wl-listbar .subsubsub { float: none; margin: 0; }
+.wemisc-list .subsubsub a { padding: 12px 2px 11px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; font-size: 14px; font-weight: 550; color: #111111; }
+.wemisc-list .subsubsub a.current { background: none; font-weight: 650; color: var(--wl-accent-text); }
+.wemisc-list .subsubsub .count, .wemisc-list .subsubsub a.current .count { margin-left: 6px; font-size: 14px; font-weight: 500; color: #3F3F46; }
+.wl-listbar .actions { float: none; margin: 0 0 0 auto; padding: 8px 0; display: flex; align-items: center; gap: 10px; }
+.wemisc-list .wl-listbar select { width: 170px; max-width: none; height: 36px; min-height: 36px; border: 1px solid #DCDCDE; border-radius: 8px; padding: 0 36px 0 12px; font-size: 14px; font-weight: 500; color: #0A0A0A; line-height: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233F3F46' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.wemisc-list .wl-listbar select:focus-visible { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+/* The category list submits on change, so the Filter button is only for screen readers. */
+.wl-listbar #post-query-submit { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+/* No search box on the Courses list (as in the design). */
+.post-type-wemisc_course.wemisc-list p.search-box { display: none; }
+.wemisc-list .tablenav select, .wemisc-list .tablenav .button { height: 36px; min-height: 36px; font-size: 14px; border-radius: 8px; line-height: 34px; }
+
+/* Bulk actions sit under the table and appear once a row is ticked. */
+.wemisc-list .tablenav.top { margin: 0; min-height: 0; }
+.wemisc-list .tablenav.top .bulkactions, .wemisc-list .tablenav-pages.one-page { display: none; }
+.wemisc-list .tablenav.bottom { margin: 16px 0 0; }
+.wemisc-list #posts-filter:not(:has(tbody .check-column input:checked)) .tablenav .bulkactions { display: none; }
+.wemisc-list .tablenav .bulkactions { gap: 8px; }
+.wemisc-list .tablenav .bulkactions select { width: 170px; max-width: none; border: 1px solid #DCDCDE; padding: 0 36px 0 12px; font-weight: 500; color: #0A0A0A; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233F3F46' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.wemisc-list .tablenav .bulkactions select:focus-visible { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+.wemisc-list .tablenav .bulkactions .button { padding: 0 16px; border: 1px solid #DCDCDE; background: #fff; color: #0A0A0A; font-weight: 500; }
+.wemisc-list .tablenav .bulkactions .button:hover { background: #F4F4F5; border-color: #D4D4D8; color: #0A0A0A; }
+.wemisc-list .tablenav .bulkactions .button:focus-visible { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+
+/* Table */
+.wemisc-list .wp-list-table { border: 0; border-radius: 0; background: #fff; font-size: 14px; }
+.wemisc-list .wp-list-table thead th, .wemisc-list .wp-list-table thead td { padding: 16px 12px 12px; font-size: 13px; font-weight: 600; color: #111111; text-transform: none; letter-spacing: normal; background: #fff; border-bottom: 1px solid #ECECEC; }
+.wemisc-list .wp-list-table thead th a { color: #111111; gap: 4px; }
+.wemisc-list .wp-list-table td, .wemisc-list .wp-list-table tbody th { padding: 18px 12px; font-size: 14px; font-weight: 500; color: #0A0A0A; line-height: 1.4; border-bottom: 1px solid #F0F0F0; }
+.wemisc-list .wp-list-table tbody tr:last-child > * { border-bottom: 1px solid #F0F0F0; }
+.wemisc-list .wp-list-table tbody tr:hover > *, .wemisc-list .wp-list-table tbody tr:has(.check-column input:checked) > * { background: #FAFAFA; }
+.wemisc-list .wp-list-table .check-column, .wemisc-list .wp-list-table thead .check-column { width: 28px; padding-left: 0; padding-right: 0; }
+.wemisc-list .wp-list-table thead .check-column { padding-top: 16px; padding-bottom: 12px; }
+.wemisc-list .wp-list-table .column-primary { padding-left: 0; }
+.post-type-wemisc_course .wp-list-table .column-wemisc_course { width: 34%; }
+.wemisc-list .wp-list-table .wl-pill { font-size: 12px; font-weight: 650; padding: 3px 8px; border-radius: 6px; }
+.wemisc-list .wp-list-table .wl-pill-green { color: #15803D; background: #F0FDF4; }
+.wemisc-list .wp-list-table .wl-pill-amber { color: #B45309; background: #FEF3C7; }
+.wemisc-list .wp-list-table a.wl-plain { color: #0A0A0A; text-decoration: none; }
+.wemisc-list .wp-list-table a.wl-plain:hover { color: var(--wl-accent-text); text-decoration: underline; }
+
+/* Title cell: 64x42 tile (featured image or tinted icon), title, sub-line. */
+.wemisc-list .wp-list-table .wl-title-cell { gap: 16px; }
+.wemisc-list .wp-list-table .wl-title-cell strong { line-height: 1.3; }
+.wemisc-list .wp-list-table .row-title { font-size: 15px; font-weight: 650; color: #0A0A0A; }
+.wemisc-list .wp-list-table .wl-sub { margin-top: 3px; font-size: 12px; font-weight: 500; color: #3F3F46; }
+.wl-tile { position: relative; width: 64px; height: 42px; flex-shrink: 0; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .04); display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.wl-tile::before { content: ""; position: absolute; right: -10px; top: -12px; width: 34px; height: 34px; border-radius: 999px; background: currentColor; opacity: .12; }
+.wl-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wl-tile svg { position: relative; }
+.wl-tile-0 { background: #FFF1E8; color: #C2410C; }
+.wl-tile-1 { background: #EAF2FC; color: #1D5FA8; }
+.wl-tile-2 { background: #F3EEFB; color: #6D3FB5; }
+.wl-tile-3 { background: #EDF6EF; color: #2F7A47; }
+
+/* Checkboxes (row selection and bulk-edit categories): 18px, black when ticked. */
+.wemisc-list .wp-list-table .cat-checklist input[type=checkbox] { display: inline-grid; flex: none; }
+.wemisc-list .wp-list-table :is(.check-column, .cat-checklist) input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; min-width: 0; margin: 0; border: 1.5px solid #D4D4D8; border-radius: 5px; background: #fff; box-shadow: none; cursor: pointer; display: grid; place-content: center; transition: background .12s, border-color .12s; }
+.wemisc-list .wp-list-table :is(.check-column, .cat-checklist) input[type=checkbox]:hover { border-color: #A1A1AA; }
+.wemisc-list .wp-list-table :is(.check-column, .cat-checklist) input[type=checkbox]::before { content: ""; width: 10px; height: 10px; margin: 0; float: none; transform: scale(0); transition: transform .12s; background: #fff; clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 26%, 86% 12%, 38% 72%); }
+.wemisc-list .wp-list-table :is(.check-column, .cat-checklist) input[type=checkbox]:checked { background: #18181B; border-color: #18181B; }
+.wemisc-list .wp-list-table :is(.check-column, .cat-checklist) input[type=checkbox]:checked::before { transform: scale(1); }
+.wemisc-list .wp-list-table :is(.check-column, .cat-checklist) input[type=checkbox]:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 2px; }
+
+/* Icon actions column */
+.wemisc-list .wp-list-table .column-wemisc_actions { width: 1%; text-align: right; padding-right: 0; }
+.wl-row-icons { display: inline-flex; gap: 2px; }
+.wemisc-list .wp-list-table .wl-row-icons a { width: 32px; height: 32px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #111111; }
+.wemisc-list .wp-list-table .wl-row-icons a:hover { background: #F4F4F5; }
+.wemisc-list .wp-list-table .wl-row-icons a.is-danger:hover { background: #FEF3F2; color: #B42318; }
+.wemisc-list .wp-list-table .wl-row-icons a:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 1px; box-shadow: none; }
+/* Courses and lessons: icon column replaces hover links on desktop; phones keep the native links and row toggle. */
+@media (min-width: 783px) {
+	.post-type-wemisc_course .wp-list-table .column-wemisc_course .row-actions,
+	.post-type-wemisc_lesson .wp-list-table .column-wemisc_lesson .row-actions { display: none; }
+}
+@media (max-width: 782px) {
+	.wl-listbar .actions { flex: 1 1 100%; margin-left: 0; }
+	.wemisc-list .wl-listbar select { flex: 1; width: auto; }
+}
+
+/* Search in the tabs row: right-aligned beside the filters, same 36px height. Enter searches,
+   so the button is kept for screen readers only. */
+.wl-listbar p.search-box { float: none; margin: 0 0 0 auto; padding: 8px 0; gap: 0; }
+.wl-listbar p.search-box ~ .actions { margin-left: 0; }
+.wemisc-list .wl-listbar p.search-box input[type=search] { width: 240px; height: 36px; min-height: 36px; margin: 0; border-color: #DCDCDE; font-size: 14px; font-weight: 500; color: #0A0A0A; }
+.wemisc-list .wl-listbar p.search-box input[type=search]:focus { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+.wl-listbar #search-submit { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+@media (max-width: 782px) {
+	.wl-listbar p.search-box { flex: 1 1 100%; margin-left: 0; }
+	.wemisc-list .wl-listbar p.search-box input[type=search] { flex: 1; width: auto; }
+}
+
+/* Pagination: only under the table, as rounded 36px buttons. */
+.wemisc-list .tablenav.top .tablenav-pages { display: none; }
+.wemisc-list .tablenav.bottom .tablenav-pages { display: flex; align-items: center; gap: 12px; height: auto; margin: 0 0 0 auto; font-size: 14px; }
+.wemisc-list .tablenav-pages .displaying-num { margin: 0; font-size: 14px; font-weight: 500; color: #3F3F46; }
+.wemisc-list .tablenav-pages .pagination-links { display: inline-flex; align-items: center; gap: 6px; }
+.wemisc-list .tablenav-pages :is(.button, .tablenav-pages-navspan) { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 36px; min-width: 36px; height: 36px; min-height: 36px; margin: 0; padding: 0; border: 1px solid #DCDCDE; border-radius: 8px; background: #fff; color: #0A0A0A; font-size: 16px; line-height: 1; box-shadow: none; }
+.wemisc-list .tablenav-pages .button:hover { background: #F4F4F5; border-color: #D4D4D8; color: #0A0A0A; }
+.wemisc-list .tablenav-pages .button:focus-visible { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+.wemisc-list .tablenav-pages .tablenav-pages-navspan { color: #A1A1AA; background: #FAFAFA; border-color: #ECECEC; }
+.wemisc-list .tablenav-pages .paging-input { display: inline-flex; align-items: center; gap: 6px; margin: 0 4px; font-size: 14px; font-weight: 500; color: #3F3F46; }
+.wemisc-list .tablenav-pages .tablenav-paging-text { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Bricolage Grotesque on form controls and WordPress components too (they set their own font). */
+.wemisc-list #wpbody-content :is(input, select, textarea, button),
+.wemisc-wrap :is(input, select, textarea, button),
+.wemisc-wrap [class*="components-"]:not(.dashicons):not([class*="dashicons-"]) { font-family: var(--wl-font); }
+
+/* Every Wemisc LMS dropdown (list filters, bulk actions, Bulk edit, builder, modals, Settings, Students): rounded white panel, no hover box,
+   orange selected item. The category list opens below its button; the bulk list
+   (under the table) opens above, where there is always room.
+   Uses the customizable select (Chrome/Edge 135+); other browsers keep their native list. */
+@supports (appearance: base-select) {
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]),
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size])::picker(select) { appearance: base-select; }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]) { display: flex; align-items: center; }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size])::picker-icon { display: none; }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size])::picker(select) { position-area: block-end span-inline-start; position-try-fallbacks: none; margin: 6px 0; padding: 6px; min-width: anchor-size(width); border: 1px solid #E4E4E7; border-radius: 10px; background: #fff; box-shadow: 0 12px 32px rgba(16, 24, 40, .12), 0 2px 6px rgba(16, 24, 40, .06); }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]) option { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 6px; font-size: 14px; font-weight: 500; color: #0A0A0A; cursor: pointer; }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]) option:hover, .wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]) option:focus { background: none; outline: 0; }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]) option:focus-visible { color: var(--wl-accent-text); }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]) option:checked { background: var(--wl-accent-soft); color: var(--wl-accent-text); font-weight: 600; }
+	.wemisc-admin :is(.wl-listbar, .tablenav .bulkactions, .inline-edit-row, .wemisc-wrap, .form-wrap, .term-php .form-table) select:not([multiple]):not([size]) option::checkmark { order: 1; margin-left: auto; color: var(--wl-accent-text); }
+	.wemisc-admin .tablenav .bulkactions select:not([multiple]):not([size])::picker(select) { position-area: block-start span-inline-end; }
+}
+
+/* ---------- Bulk edit panel (WordPress inline editor) ----------
+   Neutral rounded card instead of WordPress's blue focus box; three even columns. */
+.wemisc-list .wp-list-table tr.inline-edit-row > td, .wemisc-list .wp-list-table tr.inline-edit-row:hover > td { padding: 16px 0; background: #fff; border-bottom: 1px solid #F0F0F0; }
+.wemisc-list .inline-edit-row .inline-edit-wrapper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; padding: 20px; border: 1px solid #E4E4E7; border-radius: 12px; background: #fff; box-shadow: 0 4px 16px rgba(16, 24, 40, .06); }
+.wemisc-list .inline-edit-row .inline-edit-wrapper:focus { outline: 0; box-shadow: 0 4px 16px rgba(16, 24, 40, .06); }
+.wemisc-list .inline-edit-row fieldset { float: none; width: auto; margin: 0; padding: 0; min-width: 0; }
+.wemisc-list .inline-edit-row fieldset .inline-edit-col { margin: 0; padding: 0; border: 0; }
+.wemisc-list .inline-edit-row .inline-edit-legend { margin: 0 0 10px; padding: 0; font-size: 15px; font-weight: 650; color: #0A0A0A; text-transform: none; letter-spacing: normal; line-height: 1.4; }
+.wemisc-list .inline-edit-row fieldset span.title, .wemisc-list .inline-edit-row .inline-edit-categories-label { float: none; display: block; width: auto; margin: 0 0 10px; padding: 0; font-size: 15px; font-weight: 650; color: #0A0A0A; line-height: 1.4; }
+.wemisc-list .inline-edit-row fieldset label { float: none; display: block; margin: 0; max-width: none; }
+
+/* Selected titles and the category list: rounded boxes, same height. */
+.wemisc-list .inline-edit-row #bulk-titles, .wemisc-list .inline-edit-row ul.cat-checklist { box-sizing: border-box; height: 168px; margin: 0; padding: 6px; overflow-y: auto; border: 1px solid #E4E4E7; border-radius: 8px; background: #fff; }
+.wemisc-list .inline-edit-row #bulk-titles-list { margin: 0; }
+.wemisc-list .inline-edit-row #bulk-titles .ntdelitem { display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0; padding: 0 8px; border-radius: 6px; font-size: 14px; font-weight: 500; color: #0A0A0A; }
+.wemisc-list .inline-edit-row #bulk-titles .ntdelbutton { position: static; width: 24px; height: 24px; margin: 0; padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #71717A; }
+.wemisc-list .inline-edit-row #bulk-titles .ntdelbutton:hover { background: #FEF3F2; color: #B42318; }
+.wemisc-list .inline-edit-row #bulk-titles .ntdelbutton::before { margin: 0; }
+.wemisc-list .inline-edit-row ul.cat-checklist li { margin: 0; }
+.wemisc-list .inline-edit-row ul.cat-checklist label { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 8px; border-radius: 6px; font-size: 14px; font-weight: 500; color: #0A0A0A; cursor: pointer; }
+
+/* Levels and Status fields */
+.wemisc-list .inline-edit-row textarea { box-sizing: border-box; display: block; width: 100%; height: 76px; margin: 0; padding: 8px 12px; border: 1px solid #DCDCDE; border-radius: 8px; font-size: 14px; color: #0A0A0A; resize: vertical; box-shadow: none; }
+.wemisc-list .inline-edit-row p.howto { margin: 6px 0 18px; font-size: 12px; font-style: normal; color: #3F3F46; }
+.wemisc-list .inline-edit-row .inline-edit-group { margin: 0; }
+.wemisc-list .inline-edit-row .inline-edit-status { float: none; }
+.wemisc-list .inline-edit-row select { box-sizing: border-box; width: 100%; max-width: none; height: 36px; min-height: 36px; padding: 0 36px 0 12px; border: 1px solid #DCDCDE; border-radius: 8px; font-size: 14px; font-weight: 500; color: #0A0A0A; line-height: 34px; -webkit-appearance: none; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233F3F46' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; cursor: pointer; }
+.wemisc-list .inline-edit-row select:focus-visible { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); outline: 0; }
+
+/* Buttons row */
+.wemisc-list .inline-edit-row .inline-edit-save { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; }
+.wemisc-list .inline-edit-row .inline-edit-save .button { float: none; height: 36px; min-height: 36px; margin: 0; padding: 0 16px; border-radius: 8px; font-size: 14px; line-height: 34px; box-shadow: none; }
+.wemisc-list .inline-edit-row .inline-edit-save .button-primary { border: 1px solid #0A0A0A; background: #0A0A0A; color: #fff; font-weight: 650; }
+.wemisc-list .inline-edit-row .inline-edit-save .button-primary:hover { border-color: #3F3F46; background: #3F3F46; }
+.wemisc-list .inline-edit-row .inline-edit-save .cancel { border: 1px solid #DCDCDE; background: #fff; color: #0A0A0A; font-weight: 500; }
+.wemisc-list .inline-edit-row .inline-edit-save .cancel:hover { border-color: #D4D4D8; background: #F4F4F5; color: #0A0A0A; }
+.wemisc-list .inline-edit-row .inline-edit-save .button:focus-visible { box-shadow: 0 0 0 3px var(--wl-accent-soft); border-color: var(--wl-accent); outline: 0; }
+.wemisc-list .inline-edit-row .inline-edit-save .notice { flex: 1 1 100%; margin: 0; }
+
+@media (max-width: 960px) {
+	.wemisc-list .inline-edit-row .inline-edit-wrapper { grid-template-columns: minmax(0, 1fr); }
+}
+/* Fill each column and line the three column titles up. */
+.wemisc-list .wp-list-table tr.inline-edit-row td { white-space: normal; }
+.wemisc-list .inline-edit-row :is(.inline-edit-col, #bulk-title-div, #bulk-titles, ul.cat-checklist, .inline-edit-tags-wrap, label.inline-edit-tags, label.inline-edit-status, textarea, select) { float: none; width: 100%; max-width: none; }
+.wemisc-list .inline-edit-row .inline-edit-legend { float: left; width: 100%; }
+.wemisc-list .inline-edit-row fieldset.inline-edit-col-left .inline-edit-col { clear: both; }
+/* WordPress sizes these columns with #wpbody-content selectors (floats + % widths); undo that inside the grid. */
+.wemisc-list #wpbody-content .inline-edit-row fieldset,
+.wemisc-list #wpbody-content .inline-edit-row fieldset .inline-edit-col { float: none; width: auto; max-width: none; }
+.wemisc-list #wpbody-content .inline-edit-row fieldset { padding: 0; margin: 0; }
+.wemisc-list #wpbody-content .inline-edit-row :is(.inline-edit-legend, span.title, .inline-edit-categories-label) { margin: 0 0 10px; padding: 0; line-height: 22px; }
+.wemisc-list #wpbody-content .inline-edit-row :is(.inline-edit-tags-wrap, .inline-edit-group, label.inline-edit-tags, label.inline-edit-status) { margin: 0; padding: 0; }
+.wemisc-list #wpbody-content .inline-edit-row :is(select, textarea) { width: 100%; max-width: none; }
+.wemisc-list #wpbody-content .inline-edit-row fieldset .inline-edit-group label.inline-edit-status.alignleft { float: none; width: 100%; max-width: none; }
+
+/* No focus ring after a mouse click; keyboard (Tab) focus keeps its ring for accessibility.
+   Also removes WordPress's blue click ring on our screens. */
+.wemisc-admin #wpbody-content :is(a, button, .button, input[type=checkbox], input[type=radio], input[type=submit], input[type=button], select, summary):focus:not(:focus-visible) { outline: 0; box-shadow: none; }
+.wemisc-admin #wpbody-content :is(select, .button):focus:not(:focus-visible) { border-color: #DCDCDE; }
+.wemisc-list .inline-edit-row textarea:focus { border-color: #71717A; box-shadow: none; outline: 0; }
+
+/* React screens (builder, settings, students): rounded dropdowns and checkboxes,
+   same as the Courses list. */
+.wemisc-wrap select.wl-select, .wemisc-wrap select { border: 1px solid #DCDCDE; border-radius: 8px; color: #0A0A0A; padding: 0 36px 0 12px; -webkit-appearance: none; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233F3F46' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; cursor: pointer; box-shadow: none; }
+.wemisc-wrap select:focus { border-color: #DCDCDE; box-shadow: none; outline: 0; }
+.wemisc-wrap select:focus-visible { border-color: var(--wl-accent); box-shadow: 0 0 0 3px var(--wl-accent-soft); }
+.wemisc-wrap input[type=checkbox] { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; min-width: 0; margin: 0; border: 1.5px solid #D4D4D8; border-radius: 5px; background: #fff; box-shadow: none; cursor: pointer; display: inline-grid; place-content: center; transition: background .12s, border-color .12s; }
+.wemisc-wrap input[type=checkbox]:hover { border-color: #A1A1AA; }
+.wemisc-wrap input[type=checkbox]::before { content: ""; width: 10px; height: 10px; margin: 0; float: none; transform: scale(0); transition: transform .12s; background: #fff; clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 26%, 86% 12%, 38% 72%); }
+.wemisc-wrap input[type=checkbox]:checked { background: #18181B; border-color: #18181B; }
+.wemisc-wrap input[type=checkbox]:checked::before { transform: scale(1); }
+.wemisc-wrap input[type=checkbox]:disabled { background: #F4F4F5; border-color: #E4E4E7; cursor: default; }
+.wemisc-wrap input[type=checkbox]:focus { box-shadow: none; outline: 0; }
+.wemisc-wrap input[type=checkbox]:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 2px; }
+.wemisc-wrap .wl-cats { border-color: #E4E4E7; border-radius: 8px; }
+
+/* ---------- Lesson text editor (Add / Edit lesson popup) ---------- */
+.wl-modal.is-wide { max-width: 680px; }
+.wl-editor { border: 1px solid #DCDCDE; border-radius: 8px; background: #fff; overflow: hidden; }
+.wl-editor:focus-within { border-color: #71717A; }
+.wl-editor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px; border-bottom: 1px solid #ECECEC; background: #FAFAFA; }
+.wl-editor-bar button { min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: #3F3F46; font: 600 13px var(--wl-font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.wl-editor-bar button:hover { background: #F4F4F5; color: #0A0A0A; }
+.wl-editor-bar button[aria-pressed="true"] { background: #E4E4E7; color: #0A0A0A; }
+.wl-editor-bar button:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 1px; }
+.wl-editor-sep { width: 1px; height: 20px; margin: 0 4px; background: #E4E4E7; }
+.wl-editor-area { min-height: 200px; max-height: 360px; overflow-y: auto; padding: 12px 14px; font-size: 14px; line-height: 1.65; color: #0A0A0A; outline: 0; }
+.wl-editor-area:empty::before { content: attr(data-placeholder); color: #A1A1AA; pointer-events: none; }
+.wl-editor-area > :first-child { margin-top: 0; }
+.wl-editor-area > :last-child { margin-bottom: 0; }
+.wl-editor-area p { margin: 0 0 10px; }
+.wl-editor-area h2 { margin: 16px 0 8px; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.wl-editor-area h3 { margin: 14px 0 6px; font-size: 16px; font-weight: 650; line-height: 1.35; }
+.wl-editor-area ul, .wl-editor-area ol { margin: 0 0 10px; padding-left: 22px; }
+.wl-editor-area ul { list-style: disc; }
+.wl-editor-area ol { list-style: decimal; }
+.wl-editor-area blockquote { margin: 0 0 10px; padding: 4px 0 4px 14px; border-left: 3px solid #E4E4E7; color: #3F3F46; }
+.wl-editor-area a { color: var(--wl-accent-text); text-decoration: underline; }
+.wl-editor-area img { max-width: 100%; height: auto; border-radius: 8px; }
+.wl-editor-area figure { margin: 0 0 12px; }
+.wl-editor-area figcaption { margin-top: 6px; font-size: 13px; color: var(--wl-muted); }
+.wl-editor-loading { min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed #DCDCDE; border-radius: 8px; color: #71717A; font-size: 13px; }
+.wl-modal-foot .wl-btn svg { flex: none; }

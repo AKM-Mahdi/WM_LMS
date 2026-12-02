@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wemisc/dashboard",
+	"title": "Student dashboard",
+	"category": "widgets",
+	"icon": "id-alt",
+	"description": "Students see their courses, quiz results, notes and orders.",
+	"textdomain": "wemisc-lms",
+	"supports": { "html": false, "multiple": false, "align": [ "wide", "full" ] },
+	"editorScript": "wemisc-blocks-editor",
+	"editorStyle": "wemisc-app"
+}

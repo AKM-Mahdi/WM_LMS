@@ -1,0 +1,4 @@
+/.git
+/node_modules
+/.distignore
+/package-lock.json

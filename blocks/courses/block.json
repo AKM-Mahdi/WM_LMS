@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wemisc/courses",
+	"title": "Course grid",
+	"category": "widgets",
+	"icon": "welcome-learn-more",
+	"description": "Show your published courses as a grid.",
+	"textdomain": "wemisc-lms",
+	"attributes": {
+		"perPage": { "type": "number", "default": 9 },
+		"columns": { "type": "number", "default": 3 },
+		"category": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "wemisc-blocks-editor",
+	"editorStyle": "wemisc-front"
+}
